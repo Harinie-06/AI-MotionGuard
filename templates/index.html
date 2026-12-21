@@ -1,0 +1,1921 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0">
+
+<title>AI MotionGuard</title>
+
+
+<style>
+
+* {
+    box-sizing: border-box;
+}
+
+
+body {
+
+    margin: 0;
+
+    background: #050b18;
+
+    color: white;
+
+    font-family: Arial, sans-serif;
+}
+
+
+/* =====================================================
+HEADER
+===================================================== */
+
+header {
+
+    padding: 22px 30px;
+
+    background: #08152b;
+
+    border-bottom:
+        1px solid #1d4775;
+}
+
+
+header h1 {
+
+    margin: 0;
+
+    font-size: 28px;
+}
+
+
+header p {
+
+    color: #8fa8c8;
+
+    margin: 6px 0 0;
+}
+
+
+/* =====================================================
+CONTAINER
+===================================================== */
+
+.container {
+
+    padding: 25px;
+
+    max-width: 1600px;
+
+    margin: auto;
+}
+
+
+/* =====================================================
+BUTTONS
+===================================================== */
+
+.controls {
+
+    display: flex;
+
+    gap: 12px;
+
+    flex-wrap: wrap;
+
+    margin-bottom: 20px;
+}
+
+
+button {
+
+    border: none;
+
+    border-radius: 10px;
+
+    padding:
+        12px 20px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+    color: white;
+
+    font-size: 14px;
+}
+
+
+.start {
+
+    background: #13b873;
+}
+
+
+.stop {
+
+    background: #e74c3c;
+}
+
+
+.voice {
+
+    background: #7257df;
+}
+
+
+.csv {
+
+    background: #287fc1;
+}
+
+
+/* =====================================================
+TOP CARDS
+===================================================== */
+
+.top-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(5, 1fr);
+
+    gap: 15px;
+
+    margin-bottom: 22px;
+}
+
+
+.top-card {
+
+    background: #0a1c36;
+
+    border:
+        1px solid #214b7b;
+
+    border-radius: 15px;
+
+    padding: 18px;
+}
+
+
+.top-title {
+
+    color: #8da7c9;
+
+    font-size: 13px;
+}
+
+
+.top-value {
+
+    margin-top: 8px;
+
+    font-size: 26px;
+
+    font-weight: bold;
+}
+
+
+/* =====================================================
+CAMERA
+===================================================== */
+
+.camera-section {
+
+    background: #07152a;
+
+    border:
+        1px solid #214b7b;
+
+    border-radius: 18px;
+
+    padding: 18px;
+
+    margin-bottom: 28px;
+}
+
+
+.camera-title {
+
+    font-size: 20px;
+
+    font-weight: bold;
+
+    margin-bottom: 15px;
+}
+
+
+.camera-frame {
+
+    background: black;
+
+    border-radius: 14px;
+
+    overflow: hidden;
+
+    min-height: 300px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+}
+
+
+.camera-frame img {
+
+    width: 100%;
+
+    display: block;
+}
+
+
+.camera-off {
+
+    color: #7188a9;
+
+    font-size: 22px;
+
+    padding: 100px 20px;
+
+    text-align: center;
+}
+
+
+/* =====================================================
+SECTION
+===================================================== */
+
+.section-title {
+
+    font-size: 24px;
+
+    margin:
+        25px 0 15px;
+}
+
+
+/* =====================================================
+PLAYER
+===================================================== */
+
+.player-card {
+
+    background: #081a35;
+
+    border:
+        1px solid #214d80;
+
+    border-radius: 18px;
+
+    padding: 22px;
+
+    margin-bottom: 25px;
+}
+
+
+.player-header {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    margin-bottom: 20px;
+}
+
+
+.player-name {
+
+    font-size: 24px;
+
+    font-weight: bold;
+}
+
+
+.risk {
+
+    padding:
+        8px 18px;
+
+    border-radius: 20px;
+
+    font-weight: bold;
+}
+
+
+.risk-NORMAL,
+.risk-LOW {
+
+    background: #103a29;
+
+    color: #2cff9b;
+}
+
+
+.risk-MEDIUM {
+
+    background: #4a3b0c;
+
+    color: #ffd43b;
+}
+
+
+.risk-HIGH {
+
+    background: #4a1010;
+
+    color: #ff5050;
+}
+
+
+/* =====================================================
+INFO
+===================================================== */
+
+.info-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, 1fr);
+
+    gap: 14px;
+
+    margin-bottom: 20px;
+}
+
+
+.info-card {
+
+    background: #061329;
+
+    border:
+        1px solid #183a64;
+
+    border-radius: 12px;
+
+    padding: 15px;
+}
+
+
+.info-title {
+
+    color: #7894b7;
+
+    font-size: 12px;
+
+    margin-bottom: 7px;
+}
+
+
+.info-value {
+
+    font-size: 17px;
+
+    font-weight: bold;
+
+    line-height: 1.4;
+}
+
+
+/* =====================================================
+POSSIBLE INJURY SPECIAL
+===================================================== */
+
+.injury-card {
+
+    background: #0d203c;
+
+    border:
+        1px solid #315d91;
+
+    border-radius: 14px;
+
+    padding: 18px;
+
+    margin-bottom: 20px;
+}
+
+
+.injury-title {
+
+    color: #91aacc;
+
+    font-size: 13px;
+
+    margin-bottom: 8px;
+}
+
+
+.injury-value {
+
+    font-size: 20px;
+
+    font-weight: bold;
+}
+
+
+/* =====================================================
+PARAMETERS
+===================================================== */
+
+.parameter-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(5, 1fr);
+
+    gap: 14px;
+}
+
+
+.parameter-card {
+
+    background: #0c2344;
+
+    border:
+        1px solid #234f82;
+
+    border-radius: 15px;
+
+    padding: 18px;
+
+    min-height: 130px;
+}
+
+
+.parameter-name {
+
+    color: #8da7c7;
+
+    font-size: 14px;
+}
+
+
+.parameter-value {
+
+    font-size: 28px;
+
+    font-weight: bold;
+
+    margin-top: 12px;
+}
+
+
+.parameter-status {
+
+    margin-top: 8px;
+
+    font-size: 14px;
+
+    font-weight: bold;
+}
+
+
+.status-LOW {
+
+    color: #2cff9b;
+}
+
+
+.status-MEDIUM {
+
+    color: #ffd43b;
+}
+
+
+.status-HIGH {
+
+    color: #ff5050;
+}
+
+
+/* =====================================================
+EVENT
+===================================================== */
+
+.event-section {
+
+    background: #081a35;
+
+    border:
+        1px solid #214d80;
+
+    border-radius: 18px;
+
+    padding: 20px;
+
+    margin-top: 30px;
+
+    overflow-x: auto;
+}
+
+
+.event-table {
+
+    width: 100%;
+
+    border-collapse: collapse;
+}
+
+
+.event-table th,
+.event-table td {
+
+    padding: 13px;
+
+    border-bottom:
+        1px solid #17375e;
+
+    text-align: left;
+}
+
+
+.event-table th {
+
+    color: #8fa8c9;
+}
+
+
+.event-high {
+
+    color: #ff4d4d;
+
+    font-weight: bold;
+}
+
+
+.event-medium {
+
+    color: #ffd43b;
+
+    font-weight: bold;
+}
+
+
+/* =====================================================
+OFFLINE
+===================================================== */
+
+.offline-card {
+
+    background: #0a1d38;
+
+    border:
+        1px solid #214d80;
+
+    border-radius: 18px;
+
+    padding: 30px;
+
+    text-align: center;
+
+    color: #91a9c9;
+}
+
+
+/* =====================================================
+RESPONSIVE
+===================================================== */
+
+@media(max-width:1100px) {
+
+    .top-grid {
+
+        grid-template-columns:
+            repeat(3, 1fr);
+    }
+
+    .parameter-grid {
+
+        grid-template-columns:
+            repeat(3, 1fr);
+    }
+}
+
+
+@media(max-width:700px) {
+
+    .top-grid,
+    .info-grid,
+    .parameter-grid {
+
+        grid-template-columns:
+            repeat(2, 1fr);
+    }
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<header>
+
+    <h1>
+        AI MotionGuard
+    </h1>
+
+    <p>
+        Full Body Sports Movement
+        & Injury Risk Analysis
+    </p>
+
+</header>
+
+
+<div class="container">
+
+
+<!-- =====================================================
+CONTROLS
+===================================================== -->
+
+<div class="controls">
+
+    <button
+        class="start"
+        onclick="startCamera()">
+
+        START CAMERA
+
+    </button>
+
+
+    <button
+        class="stop"
+        onclick="stopCamera()">
+
+        STOP CAMERA
+
+    </button>
+
+
+    <button
+        class="voice"
+        onclick="speakAdvice()">
+
+        🔊 AI VOICE ASSISTANT
+
+    </button>
+
+
+    <button
+        class="csv"
+        onclick="downloadCSV()">
+
+        📥 DOWNLOAD CSV
+
+    </button>
+
+</div>
+
+
+<!-- =====================================================
+TOP
+===================================================== -->
+
+<div class="top-grid">
+
+
+    <div class="top-card">
+
+        <div class="top-title">
+            OVERALL RISK
+        </div>
+
+        <div
+            id="overallRisk"
+            class="top-value">
+
+            NORMAL
+
+        </div>
+
+    </div>
+
+
+    <div class="top-card">
+
+        <div class="top-title">
+            PLAYERS
+        </div>
+
+        <div
+            id="players"
+            class="top-value">
+
+            0
+
+        </div>
+
+    </div>
+
+
+    <div class="top-card">
+
+        <div class="top-title">
+            SCORE
+        </div>
+
+        <div
+            id="score"
+            class="top-value">
+
+            0
+
+        </div>
+
+    </div>
+
+
+    <div class="top-card">
+
+        <div class="top-title">
+            POSSIBILITY
+        </div>
+
+        <div
+            id="possibility"
+            class="top-value">
+
+            0%
+
+        </div>
+
+    </div>
+
+
+    <div class="top-card">
+
+        <div class="top-title">
+            RECORDING
+        </div>
+
+        <div
+            id="recording"
+            class="top-value">
+
+            OFF
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- =====================================================
+CAMERA
+===================================================== -->
+
+<div class="camera-section">
+
+    <div class="camera-title">
+
+        LIVE FULL BODY ANALYSIS
+
+    </div>
+
+
+    <div
+        id="cameraFrame"
+        class="camera-frame">
+
+        <div class="camera-off">
+
+            Camera OFF
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- =====================================================
+PLAYER
+===================================================== -->
+
+<div class="section-title">
+
+    PLAYER ANALYSIS
+
+</div>
+
+
+<div id="playerContainer">
+
+    <div class="offline-card">
+
+        Camera OFF
+
+    </div>
+
+</div>
+
+
+<!-- =====================================================
+EVENT HISTORY
+===================================================== -->
+
+<div class="event-section">
+
+    <div class="section-title">
+
+        EVENT HISTORY
+
+    </div>
+
+
+    <table class="event-table">
+
+        <thead>
+
+            <tr>
+
+                <th>TIME</th>
+
+                <th>PLAYER</th>
+
+                <th>RISK</th>
+
+                <th>AREA</th>
+
+                <th>POSSIBLE INJURY</th>
+
+            </tr>
+
+        </thead>
+
+
+        <tbody id="eventBody">
+
+            <tr>
+
+                <td colspan="5">
+
+                    No events yet.
+
+                </td>
+
+            </tr>
+
+        </tbody>
+
+    </table>
+
+</div>
+
+
+</div>
+
+
+<script>
+
+
+// =====================================================
+// DATA
+// =====================================================
+
+let latestData = {};
+
+
+// =====================================================
+// START CAMERA
+// =====================================================
+
+async function startCamera() {
+
+    try {
+
+        const response =
+            await fetch("/api/start");
+
+        const data =
+            await response.json();
+
+
+        if (!data.success) {
+
+            alert(
+                "Camera could not be opened."
+            );
+
+            return;
+        }
+
+
+        document
+            .getElementById(
+                "cameraFrame"
+            )
+            .innerHTML = `
+
+                <img
+                    src="/video_feed?time=${Date.now()}"
+                    alt="Camera"
+                >
+
+            `;
+
+    }
+
+    catch(error) {
+
+        console.error(error);
+
+        alert(
+            "Camera start error."
+        );
+    }
+}
+
+
+// =====================================================
+// STOP CAMERA
+// =====================================================
+
+async function stopCamera() {
+
+    try {
+
+        await fetch(
+            "/api/stop"
+        );
+
+
+        document
+            .getElementById(
+                "cameraFrame"
+            )
+            .innerHTML = `
+
+                <div class="camera-off">
+
+                    Camera OFF
+
+                </div>
+
+            `;
+
+
+        updateDashboard();
+
+    }
+
+    catch(error) {
+
+        console.error(error);
+    }
+}
+
+
+// =====================================================
+// PARAMETER CARD
+// =====================================================
+
+function parameterCard(
+    name,
+    data,
+    unit = "°"
+) {
+
+    const value =
+        data?.value ?? 0;
+
+    const status =
+        data?.status ?? "LOW";
+
+
+    let displayValue;
+
+
+    if (unit === "°") {
+
+        displayValue =
+            Number(value)
+            .toFixed(1);
+
+    }
+
+    else {
+
+        displayValue =
+            Number(value)
+            .toFixed(2);
+    }
+
+
+    return `
+
+        <div class="parameter-card">
+
+            <div class="parameter-name">
+
+                ${name}
+
+            </div>
+
+
+            <div class="parameter-value">
+
+                ${displayValue}${unit}
+
+            </div>
+
+
+            <div
+                class="
+                    parameter-status
+                    status-${status}
+                ">
+
+                ${status}
+
+            </div>
+
+        </div>
+
+    `;
+}
+
+
+// =====================================================
+// PLAYER CARD
+// =====================================================
+
+function playerCard(player) {
+
+    const p =
+        player.parameters || {};
+
+
+    return `
+
+        <div class="player-card">
+
+
+            <div class="player-header">
+
+                <div class="player-name">
+
+                    ${player.player}
+
+                </div>
+
+
+                <div
+                    class="
+                        risk
+                        risk-${player.risk}
+                    ">
+
+                    ${player.risk}
+
+                </div>
+
+            </div>
+
+
+            <!-- BASIC INFO -->
+
+            <div class="info-grid">
+
+
+                <div class="info-card">
+
+                    <div class="info-title">
+                        SCORE
+                    </div>
+
+                    <div class="info-value">
+                        ${player.score ?? 0}
+                    </div>
+
+                </div>
+
+
+                <div class="info-card">
+
+                    <div class="info-title">
+                        POSSIBILITY
+                    </div>
+
+                    <div class="info-value">
+                        ${player.possibility ?? 0}%
+                    </div>
+
+                </div>
+
+
+                <div class="info-card">
+
+                    <div class="info-title">
+                        MOVEMENT
+                    </div>
+
+                    <div class="info-value">
+                        ${player.movement ?? "-"}
+                    </div>
+
+                </div>
+
+
+                <div class="info-card">
+
+                    <div class="info-title">
+                        AFFECTED AREA
+                    </div>
+
+                    <div class="info-value">
+                        ${player.affected_area ?? "-"}
+                    </div>
+
+                </div>
+
+
+                <div class="info-card">
+
+                    <div class="info-title">
+                        REASON
+                    </div>
+
+                    <div class="info-value">
+                        ${player.reason ?? "-"}
+                    </div>
+
+                </div>
+
+
+                <div class="info-card">
+
+                    <div class="info-title">
+                        CAMERA STATUS
+                    </div>
+
+                    <div class="info-value">
+                        ACTIVE
+                    </div>
+
+                </div>
+
+
+            </div>
+
+
+            <!-- POSSIBLE INJURY -->
+
+            <div class="injury-card">
+
+                <div class="injury-title">
+
+                    POSSIBLE INJURY
+
+                </div>
+
+
+                <div class="injury-value">
+
+                    ${player.possible_injury
+                        ?? "No Significant Injury Risk"}
+
+                </div>
+
+            </div>
+
+
+            <!-- PARAMETERS -->
+
+            <div class="parameter-grid">
+
+
+                ${parameterCard(
+                    "Shoulder",
+                    p.shoulder
+                )}
+
+
+                ${parameterCard(
+                    "Elbow",
+                    p.elbow
+                )}
+
+
+                ${parameterCard(
+                    "Wrist",
+                    p.wrist
+                )}
+
+
+                ${parameterCard(
+                    "Hip",
+                    p.hip
+                )}
+
+
+                ${parameterCard(
+                    "Knee",
+                    p.knee
+                )}
+
+
+                ${parameterCard(
+                    "Ankle",
+                    p.ankle
+                )}
+
+
+                ${parameterCard(
+                    "Trunk",
+                    p.trunk
+                )}
+
+
+                ${parameterCard(
+                    "Speed",
+                    p.speed,
+                    ""
+                )}
+
+
+                ${parameterCard(
+                    "Acceleration",
+                    p.acceleration,
+                    ""
+                )}
+
+
+                ${parameterCard(
+                    "Symmetry",
+                    p.symmetry
+                )}
+
+            </div>
+
+        </div>
+
+    `;
+}
+
+
+// =====================================================
+// CAMERA OFF CARD
+// =====================================================
+
+function offlineCard() {
+
+    const zero = {
+
+        value: 0,
+
+        status: "LOW"
+    };
+
+
+    return `
+
+        <div class="player-card">
+
+
+            <div class="player-header">
+
+                <div class="player-name">
+
+                    PLAYER STATUS
+
+                </div>
+
+
+                <div class="risk risk-NORMAL">
+
+                    NORMAL
+
+                </div>
+
+            </div>
+
+
+            <div class="info-grid">
+
+
+                <div class="info-card">
+
+                    <div class="info-title">
+                        SCORE
+                    </div>
+
+                    <div class="info-value">
+                        0
+                    </div>
+
+                </div>
+
+
+                <div class="info-card">
+
+                    <div class="info-title">
+                        POSSIBILITY
+                    </div>
+
+                    <div class="info-value">
+                        0%
+                    </div>
+
+                </div>
+
+
+                <div class="info-card">
+
+                    <div class="info-title">
+                        MOVEMENT
+                    </div>
+
+                    <div class="info-value">
+                        -
+                    </div>
+
+                </div>
+
+
+                <div class="info-card">
+
+                    <div class="info-title">
+                        AFFECTED AREA
+                    </div>
+
+                    <div class="info-value">
+                        -
+                    </div>
+
+                </div>
+
+
+                <div class="info-card">
+
+                    <div class="info-title">
+                        REASON
+                    </div>
+
+                    <div class="info-value">
+                        Camera is OFF
+                    </div>
+
+                </div>
+
+
+                <div class="info-card">
+
+                    <div class="info-title">
+                        CAMERA STATUS
+                    </div>
+
+                    <div class="info-value">
+                        OFF
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="injury-card">
+
+                <div class="injury-title">
+
+                    POSSIBLE INJURY
+
+                </div>
+
+
+                <div class="injury-value">
+
+                    No Significant Injury Risk
+
+                </div>
+
+            </div>
+
+
+            <div class="parameter-grid">
+
+
+                ${parameterCard(
+                    "Shoulder",
+                    zero
+                )}
+
+                ${parameterCard(
+                    "Elbow",
+                    zero
+                )}
+
+                ${parameterCard(
+                    "Wrist",
+                    zero
+                )}
+
+                ${parameterCard(
+                    "Hip",
+                    zero
+                )}
+
+                ${parameterCard(
+                    "Knee",
+                    zero
+                )}
+
+                ${parameterCard(
+                    "Ankle",
+                    zero
+                )}
+
+                ${parameterCard(
+                    "Trunk",
+                    zero
+                )}
+
+                ${parameterCard(
+                    "Speed",
+                    zero,
+                    ""
+                )}
+
+                ${parameterCard(
+                    "Acceleration",
+                    zero,
+                    ""
+                )}
+
+                ${parameterCard(
+                    "Symmetry",
+                    zero
+                )}
+
+            </div>
+
+        </div>
+
+    `;
+}
+
+
+// =====================================================
+// UPDATE DASHBOARD
+// =====================================================
+
+async function updateDashboard() {
+
+    try {
+
+        const response =
+            await fetch(
+                "/api/risk"
+            );
+
+
+        const data =
+            await response.json();
+
+
+        latestData = data;
+
+
+        // ---------------------------------------------
+        // TOP
+        // ---------------------------------------------
+
+        document
+            .getElementById(
+                "overallRisk"
+            )
+            .textContent =
+                data.camera
+                    ? data.overall_risk
+                    : "NORMAL";
+
+
+        document
+            .getElementById(
+                "players"
+            )
+            .textContent =
+                data.players ?? 0;
+
+
+        document
+            .getElementById(
+                "score"
+            )
+            .textContent =
+                data.score ?? 0;
+
+
+        document
+            .getElementById(
+                "possibility"
+            )
+            .textContent =
+                `${data.possibility ?? 0}%`;
+
+
+        document
+            .getElementById(
+                "recording"
+            )
+            .textContent =
+                data.recording
+                    ? "ON"
+                    : "OFF";
+
+
+        // ---------------------------------------------
+        // PLAYER
+        // ---------------------------------------------
+
+        const container =
+            document
+                .getElementById(
+                    "playerContainer"
+                );
+
+
+        if (
+            !data.camera ||
+            data.players === 0
+        ) {
+
+            container.innerHTML =
+                offlineCard();
+
+        }
+
+        else {
+
+            container.innerHTML =
+                Object
+                    .values(
+                        data.player_data
+                    )
+                    .map(
+                        playerCard
+                    )
+                    .join("");
+        }
+
+
+        // ---------------------------------------------
+        // EVENTS
+        // ---------------------------------------------
+
+        const eventBody =
+            document
+                .getElementById(
+                    "eventBody"
+                );
+
+
+        const events =
+            data.events || [];
+
+
+        if (!events.length) {
+
+            eventBody.innerHTML = `
+
+                <tr>
+
+                    <td colspan="5">
+
+                        No events yet.
+
+                    </td>
+
+                </tr>
+
+            `;
+
+        }
+
+        else {
+
+            eventBody.innerHTML =
+                events
+                    .map(
+                        event => `
+
+                        <tr>
+
+                            <td>
+                                ${event.time}
+                            </td>
+
+                            <td>
+                                ${event.player}
+                            </td>
+
+                            <td
+                                class="
+                                ${
+                                    event.risk
+                                    === "HIGH"
+                                    ? "event-high"
+                                    : "event-medium"
+                                }">
+
+                                ${event.risk}
+
+                            </td>
+
+                            <td>
+                                ${event.area}
+                            </td>
+
+                            <td>
+                                ${event.reason}
+                            </td>
+
+                        </tr>
+
+                    `
+                    )
+                    .join("");
+        }
+
+    }
+
+    catch(error) {
+
+        console.error(
+            "Dashboard error:",
+            error
+        );
+    }
+}
+
+
+// =====================================================
+// AI VOICE
+// =====================================================
+
+function speakAdvice() {
+
+    if (
+        !window.speechSynthesis
+    ) {
+
+        alert(
+            "Voice not supported"
+        );
+
+        return;
+    }
+
+
+    let message;
+
+
+    if (!latestData.camera) {
+
+        message =
+            "Camera is currently off.";
+
+    }
+
+    else if (
+        latestData.overall_risk
+        === "HIGH"
+    ) {
+
+        message =
+            "High movement injury risk detected. Please check the player's movement and affected body area.";
+
+    }
+
+    else if (
+        latestData.overall_risk
+        === "MEDIUM"
+    ) {
+
+        message =
+            "Moderate movement deviation detected. Please monitor the player.";
+
+    }
+
+    else {
+
+        message =
+            "Movement is currently within the sports range.";
+    }
+
+
+    const speech =
+        new SpeechSynthesisUtterance(
+            message
+        );
+
+
+    speech.rate = 0.9;
+
+    speech.pitch = 1;
+
+
+    window.speechSynthesis.cancel();
+
+    window.speechSynthesis.speak(
+        speech
+    );
+}
+
+
+// =====================================================
+// CSV
+// =====================================================
+
+function downloadCSV() {
+
+    const players =
+        latestData.player_data || {};
+
+
+    const rows = [];
+
+
+    rows.push([
+
+        "Player",
+
+        "Risk",
+
+        "Score",
+
+        "Possibility",
+
+        "Movement",
+
+        "Affected Area",
+
+        "Possible Injury",
+
+        "Shoulder",
+
+        "Elbow",
+
+        "Wrist",
+
+        "Hip",
+
+        "Knee",
+
+        "Ankle",
+
+        "Trunk",
+
+        "Speed",
+
+        "Acceleration",
+
+        "Symmetry"
+
+    ]);
+
+
+    Object
+        .values(players)
+        .forEach(
+            player => {
+
+                const p =
+                    player.parameters;
+
+
+                rows.push([
+
+                    player.player,
+
+                    player.risk,
+
+                    player.score,
+
+                    player.possibility,
+
+                    player.movement,
+
+                    player.affected_area,
+
+                    player.possible_injury,
+
+                    p.shoulder?.value ?? 0,
+
+                    p.elbow?.value ?? 0,
+
+                    p.wrist?.value ?? 0,
+
+                    p.hip?.value ?? 0,
+
+                    p.knee?.value ?? 0,
+
+                    p.ankle?.value ?? 0,
+
+                    p.trunk?.value ?? 0,
+
+                    p.speed?.value ?? 0,
+
+                    p.acceleration?.value ?? 0,
+
+                    p.symmetry?.value ?? 0
+
+                ]);
+
+            }
+        );
+
+
+    const csv =
+        rows
+            .map(
+                row =>
+                    row
+                        .map(
+                            value =>
+                                `"${String(value).replaceAll('"', '""')}"`
+                        )
+                        .join(",")
+            )
+            .join("\n");
+
+
+    const blob =
+        new Blob(
+            [csv],
+            {
+                type:
+                    "text/csv"
+            }
+        );
+
+
+    const url =
+        URL.createObjectURL(
+            blob
+        );
+
+
+    const link =
+        document.createElement(
+            "a"
+        );
+
+
+    link.href = url;
+
+    link.download =
+        "AI_MotionGuard.csv";
+
+
+    document.body.appendChild(
+        link
+    );
+
+
+    link.click();
+
+    link.remove();
+
+
+    URL.revokeObjectURL(
+        url
+    );
+}
+
+
+// =====================================================
+// AUTO UPDATE
+// =====================================================
+
+setInterval(
+    updateDashboard,
+    1000
+);
+
+
+updateDashboard();
+
+</script>
+
+</body>
+
+</html>
